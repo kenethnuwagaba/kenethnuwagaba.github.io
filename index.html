@@ -92,7 +92,6 @@ const SITE = {
   rsvpWhatsApp: "",   // e.g. "256700000000" (country code, no + sign)
 
   // --- Guest info ---
-  dressCode: "Formal attire. Colours of the day: black, gold & white.",
   giftsNote: "Your presence is the greatest gift. Should you wish to bless us further, a gift box will be available at the reception.",
   directionsLink: "https://www.google.com/maps/search/?api=1&query=Nsambya+Gardens+Kampala",
   // Map link for the Ceremony card on the home page
@@ -766,7 +765,6 @@ const SITE = {
       <div id="rsvp-buttons"></div>
     </div>
     <div class="info-cards">
-      <div class="card"><h3>Dress Code</h3><p id="i-dress"></p></div>
       <div class="card"><h3>Gifts</h3><p id="i-gifts"></p></div>
       <div class="card"><h3>Getting There</h3><p id="i-travel"></p></div>
     </div>
@@ -992,7 +990,6 @@ let rsvpBtns = '';
 if (SITE.rsvpEmail) rsvpBtns += `<a class="btn" href="mailto:${SITE.rsvpEmail}?subject=RSVP - ${SITE.groom} weds ${SITE.bride}">RSVP by Email</a>`;
 if (SITE.rsvpWhatsApp) rsvpBtns += `<a class="btn" href="https://wa.me/${SITE.rsvpWhatsApp}?text=Hello! I am confirming my attendance for ${SITE.groom} weds ${SITE.bride}." target="_blank">RSVP on WhatsApp</a>`;
 $('rsvp-buttons').innerHTML = rsvpBtns;
-$('i-dress').textContent = SITE.dressCode;
 $('i-gifts').textContent = SITE.giftsNote;
 $('i-travel').innerHTML = SITE.accommodationNote +
   (SITE.directionsLink ? `<br><br><a class="btn" href="${SITE.directionsLink}" target="_blank">Open Map</a>` : '');
