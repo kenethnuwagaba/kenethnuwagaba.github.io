@@ -104,6 +104,9 @@ const SITE = {
   // Paste ONLY the YouTube video ID (the part after "watch?v=" in the link).
   // Example: for https://www.youtube.com/watch?v=dQw4w9WgXcQ the ID is dQw4w9WgXcQ
   youtubeVideoId: "2EAND0nFTpE",
+  // The reception stream takes over by itself at the moment below
+  receptionVideoId: "JbZjfnYkfa0",
+  receptionFromISO: "2026-12-12T14:00:00+03:00",
   liveStreamNote: "The ceremony live stream will begin 15 minutes before the service. If the video does not load, refresh this page.",
 
   // --- Food menu ---
@@ -1475,19 +1478,32 @@ if (wishForm) {
   });
 }
 
-// Live stream
-if (SITE.youtubeVideoId) {
-  $('stream').innerHTML = `<div class="video-wrap"><iframe
-    src="https://www.youtube.com/embed/${SITE.youtubeVideoId}?autoplay=0"
+// Live stream — the ceremony stream hands over to the reception stream on its
+// own at receptionFromISO, so nobody has to edit the site mid-celebration
+const switchAt = SITE.receptionFromISO ? new Date(SITE.receptionFromISO).getTime() : Infinity;
+const currentVideoId = () =>
+  (SITE.receptionVideoId && Date.now() >= switchAt) ? SITE.receptionVideoId : SITE.youtubeVideoId;
+
+function renderStream() {
+  const id = currentVideoId();
+  if (id) {
+    $('stream').innerHTML = `<div class="video-wrap"><iframe
+    src="https://www.youtube.com/embed/${id}?autoplay=0"
     title="Wedding live stream" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`;
-} else {
-  $('stream').innerHTML = `<div class="stream-placeholder">
+  } else {
+    $('stream').innerHTML = `<div class="stream-placeholder">
     The live stream will be shown here on our wedding day.<br>
     <span style="font-size:0.9rem">Counting down to the ceremony:</span></div>`;
+  }
+  $('stream-note').textContent = id
+    ? SITE.liveStreamNote
+    : "Bookmark this page — the ceremony will stream here live on 12 December 2026.";
 }
-$('stream-note').textContent = SITE.youtubeVideoId
-  ? SITE.liveStreamNote
-  : "Bookmark this page — the ceremony will stream here live on 12 December 2026.";
+renderStream();
+// A guest who already has the page open gets swapped over without refreshing
+if (SITE.receptionVideoId && Date.now() < switchAt) {
+  setTimeout(renderStream, Math.min(switchAt - Date.now() + 1000, 2147483000));
+}
 
 // Menu
 $('menu-list').innerHTML = SITE.menu.map(c => `
