@@ -37,15 +37,13 @@
   }
   .card { max-width: 620px; margin: 0 auto; padding-bottom: 4.5rem; }
 
-  /* The portrait at full clarity, dissolving into the page at its foot */
+  /* The portrait fades away on every side, so it melts into the page */
   .hero {
-    height: min(74vh, 600px);
+    width: 100%; aspect-ratio: 1080 / 1005;
     background-image: url('thankyou.jpg');
-    background-size: cover;
-    background-position: center 20%;
+    background-size: contain;
+    background-position: center top;
     background-repeat: no-repeat;
-    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 52%, rgba(0,0,0,0.55) 76%, rgba(0,0,0,0) 99%);
-            mask-image: linear-gradient(to bottom, #000 0%, #000 52%, rgba(0,0,0,0.55) 76%, rgba(0,0,0,0) 99%);
   }
 
   .body-wrap { padding: 0 1.7rem; text-align: center; }
@@ -76,7 +74,6 @@
   @media (max-width: 480px) {
     body { font-size: 1.06rem; }
     .body-wrap { padding: 0 1.25rem; }
-    .hero { height: min(62vh, 460px); }
   }
 </style>
 </head>
